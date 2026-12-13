@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Practice</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kenia&family=Quicksand&family=Roboto+Condensed:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+
 </head>
 <body>
  <main>
@@ -33,12 +39,23 @@
     </div>         
 
     <div class="gameButtons">
-      <button onclick="playGame('Rock')">Rock</button>
-      <button onclick="playGame('Paper')">Paper</button>
-      <button onclick="playGame('Scissors')">Scissors</button>
+      <button onclick="playGame('Rock')">
+        <img src="images/icons/hand-rock-solid.svg" alt="">
+        <p>Rock</p>
+      </button>
+
+      <button onclick="playGame('Paper')">
+        <img src="images/icons/hand-paper-solid.svg" alt="">
+        <p>Paper</p>
+      </button>
+
+      <button onclick="playGame('Scissors')">
+        <img src="images/icons/hand-scissors-solid.svg" alt="">
+        <p>Scissors</p>
+      </button>
     </div>
 
-    <button onclick="resetScore()">Restart 
+    <button class="restartButton" onclick="resetScore()">Restart 
       
       <svg viewBox="0 0 24 24" 
        width="20" 
@@ -105,8 +122,14 @@
       result = 'win';
     }
     else {
-      (result = 'lose');
+      result = 'lose';
     }
+
+    gameScore.matches.push({ //using shorthand
+      playerMove, 
+      computerMove,
+      result
+    });
 
     //Updating scoreboard
     if(result === 'win') {
@@ -131,7 +154,10 @@
     alert(message);
   }
 
-    function resetScore() {
+  function resetScore() {
+    localStorage.removeItem('gameScore');
+    location.reload();
   }
+
 </script>
 </html>
