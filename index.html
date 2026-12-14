@@ -80,20 +80,24 @@
 
   const savedData = localStorage.getItem("gameScore");
 
-  const gameScore = savedData ? JSON.parse(savedData) : {
+  const gameScore = savedData ? JSON.parse(savedData) : [{
     wins: 0,
     ties: 0,
     losses: 0,
     matches: []
-  } 
+  }];
+
+  const maxScore = 3;
+
+  let currentMatch = gameScore.length - 1;
 
   updateScoreboard();
 
   function updateScoreboard() {
 
-    document.getElementById('wins').textContent = gameScore.wins;
-    document.getElementById('ties').textContent = gameScore.ties;
-    document.getElementById('losses').textContent = gameScore.losses;
+    document.getElementById('wins').textContent = gameScore[currentMatch].wins;
+    document.getElementById('ties').textContent = gameScore[currentMatch].ties;
+    document.getElementById('losses').textContent = gameScore[currentMatch].losses;
   }
 
   function playGame(playerMove) {
@@ -106,7 +110,7 @@
     else if (random >= 1/3 && random < 2/3) {
       computerMove = 'Paper';
     }
-    else {
+    else if (random >= 2/3 && random <= 1){
       computerMove = 'Scissors';
     }
 
@@ -125,7 +129,7 @@
       result = 'lose';
     }
 
-    gameScore.matches.push({ //using shorthand
+    gameScore[currentMatch].matches.push({ //using shorthand
       playerMove, 
       computerMove,
       result
@@ -133,20 +137,37 @@
 
     //Updating scoreboard
     if(result === 'win') {
-      gameScore.wins++;
+      gameScore[currentMatch].wins++;
     }
     else if(result === 'tied') {
-      gameScore.ties++;
+      gameScore[currentMatch].ties++;
     }
     else if (result === 'lose'){
-      gameScore.losses++;
+      gameScore[currentMatch].losses++;
     }
+    
+    //End game
+    if(
+      gameScore[currentMatch].wins === maxScore || 
+      gameScore[currentMatch].losses === maxScore || 
+      gameScore[currentMatch].matches.length  === 10
+    ) {
+      gameScore.push({
+        wins: 0,
+        ties: 0,
+        losses: 0,
+        matches: []
+      }); 
+      location.reload();
+    };
+    console.log(gameScore.length);
 
     localStorage.setItem('gameScore', JSON.stringify(gameScore)); 
 
     updateScoreboard();
 
     const message = `
+    Match ${gameScore[currentMatch].matches.length} 
     You played ${playerMove}.
     The computer played ${computerMove}.
     You ${result}.
@@ -155,7 +176,6 @@
   }
 
   function resetScore() {
-    localStorage.removeItem('gameScore');
     location.reload();
   }
 
