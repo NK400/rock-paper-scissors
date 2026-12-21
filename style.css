@@ -34,6 +34,11 @@ select {
 
 body {
   font-family: var(--ff-primary);
+  margin-bottom: 35rem;
+}
+
+section {
+  padding: 2rem 5rem;
 }
 /* #endregion reset */
 
@@ -166,4 +171,13 @@ h1 {
   padding: 0.75rem 3rem;
 }
 /* #endregion */
+
+
+.activeMatch {
+  color: rgb(255, 0, 0);
+}
+
+.activeMatch:hover {
+  color: rgb(0, 255, 229);
+}
 

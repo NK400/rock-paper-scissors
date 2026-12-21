@@ -13,7 +13,7 @@
 </head>
 <body>
  <main>
-  <div class="gameContainer">
+  <section class="gameContainer">
 
     <h1>Rock Paper Scissors</h1>
 
@@ -71,9 +71,27 @@
 
       </svg>
     </button>
-  </div>
+  </section>
  </main>
-  
+
+ <section id="gameHistory">
+  <table id="historyTable">
+    <thead>
+      <tr>
+        <th scope="col">Game</th>
+        <th scope="col">Player wins</th>
+        <th scope="col">Ties</th>
+        <th scope="col">Computer wins</th>
+      </tr>
+    </thead>
+    <tbody id="historyTableBody">
+    </tbody>    
+  </table>
+
+  <div id="gameDetails">
+    
+  </div>
+ </section>
 
 </body>
 <script>
@@ -88,16 +106,17 @@
   }];
 
   const maxScore = 3;
-
-  let currentMatch = gameScore.length - 1;
+  let currentGameIndex = gameScore.length - 1;
 
   updateScoreboard();
+  
+  updateGameHistory();
 
   function updateScoreboard() {
 
-    document.getElementById('wins').textContent = gameScore[currentMatch].wins;
-    document.getElementById('ties').textContent = gameScore[currentMatch].ties;
-    document.getElementById('losses').textContent = gameScore[currentMatch].losses;
+    document.getElementById('wins').textContent = gameScore[currentGameIndex].wins;
+    document.getElementById('ties').textContent = gameScore[currentGameIndex].ties;
+    document.getElementById('losses').textContent = gameScore[currentGameIndex].losses;
   }
 
   function playGame(playerMove) {
@@ -116,41 +135,45 @@
 
     let result = '';
     if(playerMove === computerMove) {
-      result = 'tied';
+      result = 'Tied';
     }
     else if (
     (playerMove === 'Rock' && computerMove === 'Scissors') ||
     (playerMove === 'Paper' && computerMove === 'Rock') ||
     (playerMove === 'Scissors' && computerMove === 'Paper')
     ) {
-      result = 'win';
+      result = 'Win';
     }
     else {
-      result = 'lose';
+      result = 'Lose';
     }
 
-    gameScore[currentMatch].matches.push({ //using shorthand
+    gameScore[currentGameIndex].matches.push({ //using shorthand
       playerMove, 
       computerMove,
       result
     });
 
-    //Updating scoreboard
-    if(result === 'win') {
-      gameScore[currentMatch].wins++;
+    //Updating score
+    if(result === 'Win') {
+      gameScore[currentGameIndex].wins++;
     }
-    else if(result === 'tied') {
-      gameScore[currentMatch].ties++;
+    else if(result === 'Tied') {
+      gameScore[currentGameIndex].ties++;
     }
-    else if (result === 'lose'){
-      gameScore[currentMatch].losses++;
+    else if (result === 'Lose'){
+      gameScore[currentGameIndex].losses++;
     }
+
     
     //End game
+
+    const matchNumber = gameScore[currentGameIndex].matches.length;
+
     if(
-      gameScore[currentMatch].wins === maxScore || 
-      gameScore[currentMatch].losses === maxScore || 
-      gameScore[currentMatch].matches.length  === 10
+      gameScore[currentGameIndex].wins === maxScore || 
+      gameScore[currentGameIndex].losses === maxScore || 
+      gameScore[currentGameIndex].matches.length  === 10
     ) {
       gameScore.push({
         wins: 0,
@@ -158,26 +181,93 @@
         losses: 0,
         matches: []
       }); 
-      location.reload();
+
+      
+      localStorage.setItem('gameScore', JSON.stringify(gameScore));
+      currentGameIndex = gameScore.length - 1;
     };
-    console.log(gameScore.length);
+    console.log(gameScore);
 
     localStorage.setItem('gameScore', JSON.stringify(gameScore)); 
 
     updateScoreboard();
+    updateGameHistory();
 
-    const message = `
-    Match ${gameScore[currentMatch].matches.length} 
-    You played ${playerMove}.
-    The computer played ${computerMove}.
-    You ${result}.
-    `; 
-    alert(message);
+    // const message = `
+    // Match ${matchNumber} 
+    // You played ${playerMove}.
+    // The computer played ${computerMove}.
+    // You ${result}.
+    // `; 
+    // alert(message);
   }
 
   function resetScore() {
-    location.reload();
+    gameScore[currentGameIndex] = {
+      wins: 0,
+      ties: 0,
+      losses: 0,
+      matches: []
+    };
+
+    localStorage.setItem('gameScore', JSON.stringify(gameScore));
+    updateScoreboard();
+    updateGameHistory()
   }
+
+  function updateGameHistory() {
+    const historyTableBody = document.getElementById('historyTableBody');
+    historyTableBody.innerHTML = '';
+
+    gameScore.forEach((game, index) => {
+      
+      const classText = 
+        index === currentGameIndex ? 
+        ` class = "activeMatch"` : '';
+    
+      historyTableBody.innerHTML += `
+      <tr${classText} onclick="viewGameDetails(${index})">
+        <td>${index + 1}</td>
+        <td>${game.wins}</td>
+        <td>${game.ties}</td>
+        <td>${game.losses}</td>
+      </tr>
+      `;
+
+      // let row = historyTableBody.querySelector('tr');
+      // row.classList.add('activeMatch');
+    });
+
+  }
+
+  function viewGameDetails(index) {
+
+    const gameDetails = document.getElementById('gameDetails');
+    // gameDetails.innerHTML = `
+    // Player move: ${game.playerMove}
+    // Computer move: ${game.computerMove}
+    // Result: ${game.result}
+  
+    gameScore[index].matches.forEach((match) => {
+      gameDetails.innerHTML += 
+      `
+        Game: ${index + 1}
+        Player move: ${match.playerMove}
+        Computer move: ${match.computerMove}
+        Result: ${match.result}
+      `
+    }) 
+
+    // const match = gameScore[index].matches
+    //   gameDetails.innerHTML = `
+    //     Game: ${index + 1}
+    //     Player move: ${match.playerMove}
+    //     Computer move: ${match.computerMove}
+    //     Result: ${match.result}
+    // `
+    // console.log(match)
+  }
+console.log(currentGameIndex + 1);
 
 </script>
 </html>
