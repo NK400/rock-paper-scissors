@@ -1,0 +1,20 @@
+name: RPS CI
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  validate: # validate is the name of our job, it doesn't have any special meaning
+    runs-on: ubuntu latest
+      steps:
+        - name: Check out repository
+          uses:action/checkout@v4
+
+        - name: Set up Node.ks
+          uses: actions/setup-node@v4
+          with:
+            node-version: '24'
+
+        - name: Validate HTML
+          run: npx --yes html-validate index.html
