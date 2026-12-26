@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Practice</title>
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kenia&family=Quicksand&family=Roboto+Condensed:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
@@ -36,27 +36,27 @@
 
     <div class="resultPopup" id="resultPopup">
       <p id="resultMessage"></p>
-    </div>         
+    </div>
 
     <div class="gameButtons">
-      <button onclick="playGame('Rock')">
+      <button onclick="playGame('Rock')" type="button">
         <img src="images/icons/hand-rock-solid.svg" alt="">
-        <p>Rock</p>
+        <span>Rock</span>
       </button>
 
-      <button onclick="playGame('Paper')">
+      <button onclick="playGame('Paper')" type="button">
         <img src="images/icons/hand-paper-solid.svg" alt="">
-        <p>Paper</p>
+        <span>Paper</span>
       </button>
 
-      <button onclick="playGame('Scissors')">
+      <button onclick="playGame('Scissors')" type="button">
         <img src="images/icons/hand-scissors-solid.svg" alt="">
-        <p>Scissors</p>
+        <span>Scissors</span>
       </button>
     </div>
 
-    <button class="restartButton" onclick="resetScore()">Restart 
-      
+    <button class="restartButton" onclick="resetScore()">Restart
+
       <svg viewBox="0 0 24 24" 
        width="20" 
        height="20" 
@@ -85,17 +85,15 @@
       </tr>
     </thead>
     <tbody id="historyTableBody">
-    </tbody>    
+    </tbody>
   </table>
 
   <div id="gameDetails">
-    
+
   </div>
  </section>
 
-</body>
-<script>
-
+ <script>
   const savedData = localStorage.getItem("gameScore");
 
   const gameScore = savedData ? JSON.parse(savedData) : [{
@@ -267,7 +265,10 @@
     // `
     // console.log(match)
   }
-console.log(currentGameIndex + 1);
+  console.log(currentGameIndex + 1);
 
 </script>
+
+</body>
+
 </html>
