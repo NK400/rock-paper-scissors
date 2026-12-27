@@ -14,6 +14,39 @@ updateScoreboard();
 
 updateGameHistory();
 
+document.querySelector('.js-rock-button')
+  .addEventListener('click', () => {
+    playGame('Rock');
+});
+
+document.querySelector('.js-paper-button')
+  .addEventListener('click', () => {
+    playGame('Paper');
+});
+
+document.querySelector('.js-scissors-button')
+  .addEventListener('click', () => {
+    playGame('Scissors');
+});
+
+document.querySelector('.js-restart-button')
+  .addEventListener('click', () => {
+    resetScore();
+});
+
+document.getElementById('historyTableBody')
+  .addEventListener('click', (event) => {
+    const row = event.target.closest('tr'); 
+    // console.log(event.target);
+    // console.log(row);
+    //  console.log(row.dataset);
+    // console.log(row.dataset.index);
+    if (!row) return;
+
+    viewGameDetails(Number(row.dataset.index));
+});
+
+
 function updateScoreboard() {
 
   document.getElementById('wins').textContent = gameScore[currentGameIndex].wins;
@@ -70,7 +103,7 @@ function playGame(playerMove) {
   
   //End game
 
-  const matchNumber = gameScore[currentGameIndex].matches.length;
+  // const matchNumber = gameScore[currentGameIndex].matches.length;
 
   if(
     gameScore[currentGameIndex].wins === maxScore || 
@@ -88,7 +121,7 @@ function playGame(playerMove) {
     localStorage.setItem('gameScore', JSON.stringify(gameScore));
     currentGameIndex = gameScore.length - 1;
   };
-  console.log(gameScore);
+  // console.log(gameScore);
 
   localStorage.setItem('gameScore', JSON.stringify(gameScore)); 
 
@@ -123,12 +156,10 @@ function updateGameHistory() {
 
   gameScore.forEach((game, index) => {
     
-    const classText = 
-      index === currentGameIndex ? 
-      ` class = "activeMatch"` : '';
+    const classText = index === currentGameIndex ? ` class = "activeMatch"` : '';
   
     historyTableBody.innerHTML += `
-    <tr${classText} onclick="viewGameDetails(${index})">
+    <tr${classText} data-index="${index}">
       <td>${index + 1}</td>
       <td>${game.wins}</td>
       <td>${game.ties}</td>
@@ -139,8 +170,8 @@ function updateGameHistory() {
     // let row = historyTableBody.querySelector('tr');
     // row.classList.add('activeMatch');
   });
-
 }
+
 
 function viewGameDetails(index) {
 
