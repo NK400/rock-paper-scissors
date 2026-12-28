@@ -1,3 +1,5 @@
+import { determineWinner } from './gameLogic.js';
+
 const savedData = localStorage.getItem("gameScore");
 
 const gameScore = savedData ? JSON.parse(savedData) : [{
@@ -56,8 +58,10 @@ function updateScoreboard() {
 
 function playGame(playerMove) {
 
+  // Determine the computer's move
   let computerMove = '';
   const random = Math.random();
+
   if (random < 1/3){
     computerMove = 'Rock';
   }
@@ -68,21 +72,10 @@ function playGame(playerMove) {
     computerMove = 'Scissors';
   }
 
-  let result = '';
-  if(playerMove === computerMove) {
-    result = 'Tied';
-  }
-  else if (
-  (playerMove === 'Rock' && computerMove === 'Scissors') ||
-  (playerMove === 'Paper' && computerMove === 'Rock') ||
-  (playerMove === 'Scissors' && computerMove === 'Paper')
-  ) {
-    result = 'Win';
-  }
-  else {
-    result = 'Lose';
-  }
+  // Determine the winner
+  const result = determineWinner(playerMove, computerMove);
 
+  // Record the match
   gameScore[currentGameIndex].matches.push({ //using shorthand
     playerMove, 
     computerMove,
@@ -99,12 +92,8 @@ function playGame(playerMove) {
   else if (result === 'Lose'){
     gameScore[currentGameIndex].losses++;
   }
-
   
-  //End game
-
-  // const matchNumber = gameScore[currentGameIndex].matches.length;
-
+  //End game logic
   if(
     gameScore[currentGameIndex].wins === maxScore || 
     gameScore[currentGameIndex].losses === maxScore || 
@@ -116,25 +105,18 @@ function playGame(playerMove) {
       losses: 0,
       matches: []
     }); 
-
-    
+ 
     localStorage.setItem('gameScore', JSON.stringify(gameScore));
     currentGameIndex = gameScore.length - 1;
   };
-  // console.log(gameScore);
 
+  // Save data to localStorage
   localStorage.setItem('gameScore', JSON.stringify(gameScore)); 
 
+  // Update the webpage
   updateScoreboard();
   updateGameHistory();
 
-  // const message = `
-  // Match ${matchNumber} 
-  // You played ${playerMove}.
-  // The computer played ${computerMove}.
-  // You ${result}.
-  // `; 
-  // alert(message);
 }
 
 function resetScore() {

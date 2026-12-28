@@ -25,8 +25,11 @@ jobs:
 
       - name: Check JavaScript syntax
         run: node --check script.js
-        
+
       - name: Validate HTML
         run: npx --yes html-validate index.html
+
+      - name: Run tests
+        run: npm test
 
       
