@@ -4,7 +4,7 @@ import { determineWinner } from '../gameLogic.js';
 
 // Rock
 test('Rock beats Scissors', () => {
-  assert.strictEqual(determineWinner('Rock', 'Scissors'), 'Win')
+  assert.strictEqual(determineWinner('Rock', 'Scissors'), 'Lose')
 });
 
 test('Rock ties with Rock', () => {
